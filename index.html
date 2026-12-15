@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#091320">
     <title>Merry Christmas · 极光雪夜</title>
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style.css?v=1215b">
   </head>
   <body>
     <main id="night" class="still" aria-label="极光下的圣诞树">
@@ -17,6 +17,10 @@
       </div>
       <p id="particle-help" hidden>拖动旋转 · 点树身散开粒子</p>
       <div id="photo-tools" role="group" aria-label="照片与手势" hidden>
+        <button id="gesture-help" type="button" aria-haspopup="dialog" aria-controls="gesture-guide">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.7 2.7 0 1 1 4.1 2.3Q12 12.2 12 14m0 3h.01"/></svg>
+          手势说明
+        </button>
         <input id="photo-files" type="file" accept="image/*" multiple hidden>
         <button id="choose-photos" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="m4 17 4.5-4.5L12 16l3.5-4 4.5 5M16 8h.01"/></svg>
@@ -24,7 +28,7 @@
         </button>
         <button id="toggle-camera" type="button" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="12" height="11" rx="2"/><path d="m15 10 6-3v10l-6-3"/></svg>
-          <span>启用手势</span>
+          <span>关闭镜头</span>
         </button>
         <button id="show-photos" type="button" aria-pressed="false" hidden disabled>漂浮照片</button>
       </div>
@@ -62,6 +66,22 @@
       </div>
       <p class="visually-hidden" id="status" role="status"></p>
     </main>
+    <dialog id="gesture-guide" aria-labelledby="gesture-title">
+      <div>
+        <h2 id="gesture-title">手势说明</h2>
+        <p>先上传照片。手掌朝向镜头，让整只手出现在预览里，摆好手势稍停一下。</p>
+        <dl>
+          <dt>🖐 张开手掌</dt><dd>散开圣诞树，进入相册</dd>
+          <dt>🤏 拇指捏食指</dt><dd>随机放大一张照片</dd>
+          <dt>← 张掌左滑</dt><dd>查看下一张</dd>
+          <dt>→ 张掌右滑</dt><dd>查看上一张</dd>
+          <dt>✌️ 比个 V</dt><dd>退出大图，回到悬浮相册</dd>
+          <dt>✊ 握拳</dt><dd>收起相册，还原圣诞树</dd>
+        </dl>
+        <p>镜头画面只在本机处理。关闭镜头后也可以点照片放大，左右滑动切换，点空白处返回。</p>
+        <form method="dialog"><button autofocus>知道了</button></form>
+      </div>
+    </dialog>
     <dialog id="gift-card" aria-labelledby="gift-title" aria-describedby="gift-note">
       <svg class="card-star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1c1.7 13.3 5.7 17.3 19 19-13.3 1.7-17.3 5.7-19 19C18.3 25.7 14.3 21.7 1 20 14.3 18.3 18.3 14.3 20 1Z"/></svg>
       <h2 id="gift-title"></h2>
@@ -70,6 +90,6 @@
         <button type="submit" autofocus>收下祝福</button>
       </form>
     </dialog>
-    <script src="./christmas.js" defer></script>
+    <script src="./christmas.js?v=1215b" defer></script>
   </body>
 </html>
