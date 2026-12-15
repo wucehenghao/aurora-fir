@@ -205,20 +205,95 @@ button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke
 
 #hand-preview {
   position: absolute;
-  z-index: 1;
+  z-index: 3;
   top: 80px;
   right: max(24px, env(safe-area-inset-right));
-  width: 135px;
+  width: 154px;
   margin: 0;
-  border: 1px solid #a6d7c685;
-  border-radius: 7px;
-  overflow: hidden;
-  background: #091320;
-  aspect-ratio: 4 / 3;
 }
-
-#hand-video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
-
+#hand-monitor {
+  --signal: #c3cfde;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #081525f2;
+  border: 1px solid #a6d7c685;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px #06091860;
+  cursor: zoom-in;
+  touch-action: manipulation;
+}
+#hand-monitor[data-phase="seen"] { --signal: #86f8eb; }
+#hand-monitor[data-phase="pending"] { --signal: #ffd36c; }
+#hand-monitor[data-phase="ok"] { --signal: #76ffb3; border-color: #76ffb399; }
+#hand-feed { position: relative; display: block; aspect-ratio: 4 / 3; background: #060d18; }
+#hand-video, #hand-joints {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+#hand-feed svg {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  padding: 2px;
+  top: 4px;
+  right: 4px;
+  background: #07101b88;
+  border-radius: 5px;
+  stroke: white;
+}
+#hand-meter {
+  display: block;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--signal);
+  transition: transform 65ms linear;
+}
+#hand-state {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  line-height: 26px;
+  font-size: 12px;
+  color: var(--signal);
+  white-space: nowrap;
+}
+#hand-state::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 7px currentColor;
+}
+#hand-tip { display: none; }
+#night #hand-preview:has([aria-expanded="true"]) {
+  width: min(322px, calc(100vw - 28px), calc((100svh - 210px) * 1.32));
+}
+#hand-monitor[aria-expanded="true"] { cursor: zoom-out; }
+#hand-monitor[aria-expanded="true"] #hand-tip {
+  display: block;
+  padding: 0 10px 10px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #dce9ed;
+}
+#hand-monitor[aria-expanded="true"] #hand-state { font-size: 15px; line-height: 34px; }
+#hand-monitor[aria-expanded="true"] svg { transform: rotate(45deg); }
+@media (orientation: portrait) and (min-height: 600px) {
+  #hand-monitor.portrait #hand-feed { aspect-ratio: 1; }
+  #night #hand-preview:has([aria-expanded="true"]) {
+    top: calc(max(16px, env(safe-area-inset-top)) + 104px);
+  }
+}
 #photo-status {
   position: absolute;
   z-index: 1;
@@ -235,7 +310,7 @@ button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke
   text-align: right;
 }
 
-#hand-preview:not([hidden]) + #photo-status { top: 191px; }
+#hand-preview:not([hidden]) + #photo-status { top: 235px; }
 #night.in-space #hand-preview + #photo-status {
   top: auto;
   bottom: max(14px, env(safe-area-inset-bottom));
@@ -352,8 +427,7 @@ button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke
   #photo-tools svg { display: none; }
   #gesture-help { left: max(12px, env(safe-area-inset-left)); top: calc(max(14px, env(safe-area-inset-top)) + 56px); }
   #gesture-help svg { display: block; }
-  #night.in-space #hand-preview { width: 76px; }
-  #hand-preview { top: calc(max(16px, env(safe-area-inset-top)) + 54px); right: 12px; width: 84px; }
+  #hand-preview { top: calc(max(16px, env(safe-area-inset-top)) + 54px); right: 12px; width: 108px; }
   #night:not(.in-space) #hand-preview + #photo-status {
     top: auto;
     bottom: max(98px, calc(env(safe-area-inset-bottom) + 77px));
@@ -385,6 +459,10 @@ button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke
   }
 }
 
+@media (max-height: 470px) {
+  #hand-preview { width: 108px; }
+  #night #hand-preview:has([aria-expanded="true"]) { width: min(245px, calc(100svh - 138px)); }
+}
 @media (prefers-reduced-motion: reduce) {
   button { transition: none; }
   #gift-card[open] { animation: none; }
