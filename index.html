@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#091320">
+    <title>Merry Christmas · 极光雪夜</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <main id="night" class="still" aria-label="极光下的圣诞树">
+      <div id="stage" aria-hidden="true"></div>
+      <h1 id="greeting" lang="en">Merry Christmas</h1>
+      <div id="tree-modes" role="group" aria-label="圣诞树版本" hidden>
+        <button id="mode-fir" type="button" aria-pressed="true">写实树</button>
+        <button id="mode-particles" type="button" aria-pressed="false">粒子树</button>
+      </div>
+      <p id="particle-help" hidden>拖动旋转 · 点树身散开粒子</p>
+      <div id="photo-tools" role="group" aria-label="照片与手势" hidden>
+        <input id="photo-files" type="file" accept="image/*" multiple hidden>
+        <button id="choose-photos" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="m4 17 4.5-4.5L12 16l3.5-4 4.5 5M16 8h.01"/></svg>
+          <span>上传照片</span>
+        </button>
+        <button id="toggle-camera" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="12" height="11" rx="2"/><path d="m15 10 6-3v10l-6-3"/></svg>
+          <span>启用手势</span>
+        </button>
+        <button id="show-photos" type="button" aria-pressed="false" hidden disabled>漂浮照片</button>
+      </div>
+      <aside id="hand-preview" aria-label="摄像头预览" hidden>
+        <video id="hand-video" autoplay muted playsinline aria-hidden="true"></video>
+      </aside>
+      <p id="photo-status" role="status" hidden></p>
+      <div id="photo-inspect" role="group" aria-label="照片查看" hidden>
+        <button id="photo-prev" class="photo-nav" type="button" aria-label="上一张" title="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button id="photo-next" class="photo-nav" type="button" aria-label="下一张" title="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div id="photo-zoom">
+          <button id="photo-smaller" type="button" aria-label="缩小">−</button>
+          <span id="photo-position" aria-live="polite"></span>
+          <button id="photo-larger" type="button" aria-label="放大">＋</button>
+          <button id="photo-close" type="button" aria-label="回到漂浮照片">×</button>
+        </div>
+      </div>
+      <div id="controls" aria-label="场景控制" hidden>
+        <button id="open-gift" type="button" aria-haspopup="dialog" title="点枝头的礼盒，或在这里拆一个" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v4H4zM6 14v7h12v-7M12 10v11m0-11C6 10 5 8 6.5 6c1.4-2 4.7 0 5.5 4Zm0 0c6 0 7-2 5.5-4-1.4-2-4.7 0-5.5 4Z"/></svg>
+          <span>拆礼盒</span>
+        </button>
+        <button id="burst" type="button" aria-describedby="particle-help" hidden disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 .7 4.4M5.2 5l3 3.1M2.5 12h4M5 19l3.1-3M12 21.5v-4m7 1.5-3-3m5.5-4h-4m1.5-7-3 3.1M12 10v4m-2-2h4"/></svg>
+          <span>散开粒子</span>
+        </button>
+        <button id="replay" type="button" title="重播" aria-label="重播开场动画">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6.5M4 5v6h6"/></svg>
+          <span>重播</span>
+        </button>
+        <button id="snow" type="button" title="切换飘雪" aria-label="飘雪" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9m0-9-15.6 9M9.5 5.5 12 8l2.5-2.5m-5 13L12 16l2.5 2.5M5 10l3.3-.9-.9-3.3m11.6 8.4-3.3.9.9 3.3M7.4 18.4l.9-3.3-3.3-.9m11.6-8.4-.9 3.3 3.3.9"/></svg>
+          <span>飘雪</span>
+        </button>
+      </div>
+      <p class="visually-hidden" id="status" role="status"></p>
+    </main>
+    <dialog id="gift-card" aria-labelledby="gift-title" aria-describedby="gift-note">
+      <svg class="card-star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1c1.7 13.3 5.7 17.3 19 19-13.3 1.7-17.3 5.7-19 19C18.3 25.7 14.3 21.7 1 20 14.3 18.3 18.3 14.3 20 1Z"/></svg>
+      <h2 id="gift-title"></h2>
+      <p id="gift-note"></p>
+      <form method="dialog">
+        <button type="submit" autofocus>收下祝福</button>
+      </form>
+    </dialog>
+    <script src="./christmas.js" defer></script>
+  </body>
+</html>
