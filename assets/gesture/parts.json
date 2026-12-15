@@ -1,0 +1,78 @@
+{
+  "worker": [
+    {
+      "hash": "d16b9144a4b9d4fd55fb07b6e21a3871ac2dc8223691a69435fba35cfe66ec43",
+      "size": 46623
+    }
+  ],
+  "loader": [
+    {
+      "hash": "b17f39c241b92862f70e7a4e81291624683fcf4233ef1558981eec4b2c1825df",
+      "size": 81412
+    }
+  ],
+  "wasm": [
+    {
+      "hash": "2ca4f8fcb11b7fd43b675794a7842ab88e0e3077adb85cfa6b5709a4d680aaf8",
+      "size": 786432
+    },
+    {
+      "hash": "c7af84697e36c3099cef551f96e38fea9c930bfef5774add645e2f53e0b72e64",
+      "size": 786432
+    },
+    {
+      "hash": "744086e1c4e1baa6e8a09022267be27c5d0893776bddbf3445a805d7d65a6aa0",
+      "size": 786432
+    },
+    {
+      "hash": "25ff4742452bfa3cc81e39e1afa4492ded0f163d2d3bac463291d8ad5fd0d198",
+      "size": 786432
+    },
+    {
+      "hash": "b75a508fd0ec8d3d8ab0aaf3ca95fcfa99caa54364921e9504fb7faba4e7ab27",
+      "size": 786432
+    },
+    {
+      "hash": "fd66c17742fc8d11e50001ef13eae7c7de2fdd506ccd461ffee79437989bc5d2",
+      "size": 336934
+    }
+  ],
+  "model": [
+    {
+      "hash": "d1c6701d591acb90ca2c4fd2924ccda84947661233462c6ddd89ec572076815f",
+      "size": 786432
+    },
+    {
+      "hash": "af2f4dcc8f597ffb0a87fbfe9d8362e46869c23f0cd96f6c74ebb671b0968358",
+      "size": 786432
+    },
+    {
+      "hash": "c415d20a85c8323390d003b162bb2ff2e89273c704fc01a000291e7297271d27",
+      "size": 786432
+    },
+    {
+      "hash": "34d70c7251ef6e0d9517bcbf8779fd705b5f84b3a3a80644124a12cb0476e68d",
+      "size": 786432
+    },
+    {
+      "hash": "9d2955eb3da9b1797f8d89b5de02d7fb56c60d70e333e1a6159720cf9c9780ff",
+      "size": 786432
+    },
+    {
+      "hash": "196474ceb245f7cbcb3d450493754316f276e94acce22c4e37ce54e504d80e41",
+      "size": 786432
+    },
+    {
+      "hash": "93ef6a86f46a6fb37c5b73f72b8f00040506002519fdaff8797b85b52793ae95",
+      "size": 786432
+    },
+    {
+      "hash": "7a6558fbe0218818cd5959f2863ba9ad23c2df34c8926135e173b7a4aca62ca9",
+      "size": 786432
+    },
+    {
+      "hash": "72d93d64d19054fd70718d8c50cef3d7045a7a0136ed09ee7e019bca16420c35",
+      "size": 11929
+    }
+  ]
+}
