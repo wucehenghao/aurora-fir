@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#091320">
     <title>Merry Christmas · 极光雪夜</title>
-    <link rel="stylesheet" href="./style.css?v=1215d">
+    <link rel="stylesheet" href="./style.css?v=album1">
   </head>
   <body>
     <main id="night" class="still" aria-label="极光下的圣诞树">
@@ -22,9 +22,9 @@
           手势说明
         </button>
         <input id="photo-files" type="file" accept="image/*" multiple hidden>
-        <button id="choose-photos" type="button">
+        <button id="choose-photos" type="button" title="添加照片，仅保存在当前浏览器">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="m4 17 4.5-4.5L12 16l3.5-4 4.5 5M16 8h.01"/></svg>
-          <span>上传照片</span>
+          <span>添加照片</span>
         </button>
         <button id="toggle-camera" type="button" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="12" height="11" rx="2"/><path d="m15 10 6-3v10l-6-3"/></svg>
@@ -75,10 +75,34 @@
       </div>
       <p class="visually-hidden" id="status" role="status"></p>
     </main>
+    <dialog id="photo-album" aria-labelledby="album-heading">
+      <div class="album-panel">
+        <header>
+          <h2 id="album-heading">我的相册</h2>
+          <span id="album-count"></span>
+          <button id="album-close" type="button" aria-label="关闭相册" autofocus>×</button>
+        </header>
+        <p class="album-privacy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
+          分享链接不会带上你的照片
+        </p>
+        <p id="album-notice" role="status"></p>
+        <div id="album-grid" role="group" aria-label="照片"></div>
+        <footer>
+          <button id="album-edit" type="button">管理</button>
+          <button id="album-all" type="button" hidden>全选</button>
+          <button id="album-remove" type="button" hidden>移除</button>
+          <button id="album-add" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+            继续添加
+          </button>
+        </footer>
+      </div>
+    </dialog>
     <dialog id="gesture-guide" aria-labelledby="gesture-title">
       <div>
         <h2 id="gesture-title">手势说明</h2>
-        <p>点右上角预览可以放大练习。看到手指连线后，保持手势直到进度条变绿。上传照片后即可控制相册。</p>
+        <p>点右上角预览可以放大练习。看到手指连线后，保持手势直到进度条变绿。添加照片后即可控制相册。</p>
         <dl>
           <dt>🖐 张开手掌</dt><dd>散开圣诞树，进入相册</dd>
           <dt>🤏 拇指捏食指</dt><dd>随机放大一张照片</dd>
@@ -99,6 +123,6 @@
         <button type="submit" autofocus>收下祝福</button>
       </form>
     </dialog>
-    <script src="./christmas.js?v=1215d" defer></script>
+    <script src="./christmas.js?v=album1" defer></script>
   </body>
 </html>

@@ -196,6 +196,74 @@ button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke
 #gesture-guide dt { padding-right: 10px; color: #a6ead9; }
 #gesture-guide dd { text-align: right; }
 #gesture-guide button { width: 100%; margin-top: 16px; border-radius: 10px; color: #133637; background: #bde7d9; font-size: 14px; }
+#photo-album {
+  width: min(526px, calc(100% - 24px));
+  max-width: none;
+  max-height: 90svh;
+  padding: 0;
+  color: #f2f8f6;
+  background: radial-gradient(ellipse at 15% 0%, #204549, #101f30 65%, #0b1526);
+  border: 1px solid #b7e0d14f;
+  border-radius: 19px;
+  box-shadow: 0 26px 100px #010818bd;
+}
+#photo-album::backdrop { background: #040c19ac; backdrop-filter: blur(6px); }
+.album-panel { padding: 12px clamp(14px, 4vw, 23px) 18px; }
+.album-panel header, .album-panel footer, .album-privacy { display: flex; align-items: center; gap: 8px; }
+#album-heading { margin: 0; font-size: 21px; letter-spacing: .05em; color: #ffe2b3; }
+#album-count { font-size: 12px; color: #bcece1; padding: 3px 9px; border-radius: 15px; background: #9ee1ce17; }
+#album-close { margin-left: auto; border: 0; background: none; font-size: 24px; width: 42px; }
+.album-privacy { margin: 8px 0 5px; font-size: 14px; color: #b6f2dd; }
+.album-privacy svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+#album-notice { margin: 0 0 14px; font-size: 12px; color: #b9cbd5; line-height: 1.65; }
+#album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(90px, 30%), 1fr));
+  gap: 8px;
+  max-height: 47svh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#album-grid button {
+  position: relative;
+  min-width: 0;
+  padding: 4px;
+  aspect-ratio: 1;
+  background: #060f1c73;
+  border: 1px solid #ffffff1c;
+  border-radius: 9px;
+}
+#album-grid canvas { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+#album-grid .temporary::before {
+  content: '未保存';
+  position: absolute;
+  bottom: 3px;
+  border-radius: 4px;
+  color: #ffdeac;
+  background: #241710e0;
+  padding: 2px 5px;
+}
+#album-grid.editing button::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 18px;
+  height: 18px;
+  line-height: 18px;
+  color: #103d37;
+  background: #071720a8;
+  border: 1px solid #e5fff8cf;
+  border-radius: 50%;
+}
+#album-grid button[aria-pressed="true"] { background: #49797070; border-color: #a2f6dd; }
+#album-grid.editing button[aria-pressed="true"]::after { content: '✓'; background: #a2f6dd; }
+.album-panel footer { border-top: 1px solid #ccddee25; padding-top: 14px; margin-top: 16px; }
+.album-panel footer button { border-radius: 10px; padding-inline: 11px; font-size: 13px; }
+#album-add, #album-remove { margin-left: auto; }
+#album-add { padding-inline: 18px; color: #103532; background: #bde7d9; }
+#album-remove { color: #ffd0c7; border-color: #f8938494; background: #772f344d; }
+#choose-photos[aria-busy="true"] { opacity: .9; }
 #night.in-space #controls { visibility: hidden; }
 #photo-tools button { white-space: nowrap; }
 #toggle-camera[aria-pressed="true"], #show-photos[aria-pressed="true"] {
